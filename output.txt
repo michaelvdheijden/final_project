@@ -1,0 +1,56 @@
+
+Hypothesis 1: HD/LOW, 2010-2024
+===============================
+HD/LOW: 2010-01-04 to 2024-12-31, T = 3774 trading days
+  ADF HD levels            tau = -1.502, p = 0.533, 5% cv = -2.862, lags = 9  ->  fail to reject H0: unit root
+  ADF HD changes           tau = -21.188, p = 0.000, 5% cv = -2.862, lags = 8  ->  reject H0: stationary
+                           so HD is I(1)
+  ADF LOW levels           tau = -0.802, p = 0.819, 5% cv = -2.862, lags = 9  ->  fail to reject H0: unit root
+  ADF LOW changes          tau = -20.651, p = 0.000, 5% cv = -2.862, lags = 8  ->  reject H0: stationary
+                           so LOW is I(1)
+  EG HD on LOW             beta = 1.0259, tau = -3.128, p = 0.083, 5% cv = -3.338, lags = 5, half-life = 154 days  ->  fail to reject H0: not co-integrated
+  EG LOW on HD             beta = 0.9559, tau = -2.980, p = 0.115, 5% cv = -3.338, lags = 5, half-life = 160 days  ->  fail to reject H0: not co-integrated
+  Johansen HD/LOW          trace r=0 = 14.72, 5% cv = 15.49, trace r<=1 = 3.95, 5% cv = 3.84, lagged changes = 9, hedge ratio = 0.9984  ->  fail to reject H0 r=0: not co-integrated
+
+HD/LOW, full sample
+===================
+HD/LOW: 2000-01-03 to 2025-12-31, T = 6539 trading days
+  ADF HD levels            tau = 0.249, p = 0.975, 5% cv = -2.862, lags = 16  ->  fail to reject H0: unit root
+  ADF HD changes           tau = -21.090, p = 0.000, 5% cv = -2.862, lags = 15  ->  reject H0: stationary
+                           so HD is I(1)
+  ADF LOW levels           tau = -0.553, p = 0.881, 5% cv = -2.862, lags = 34  ->  fail to reject H0: unit root
+  ADF LOW changes          tau = -14.863, p = 0.000, 5% cv = -2.862, lags = 35  ->  reject H0: stationary
+                           so LOW is I(1)
+  EG HD on LOW             beta = 1.0264, tau = -3.416, p = 0.041, 5% cv = -3.337, lags = 7, half-life = 336 days  ->  reject H0: co-integrated
+  EG LOW on HD             beta = 0.9087, tau = -3.612, p = 0.024, 5% cv = -3.337, lags = 7, half-life = 312 days  ->  reject H0: co-integrated
+  Johansen HD/LOW          trace r=0 = 13.18, 5% cv = 15.49, trace r<=1 = 0.04, 5% cv = 3.84, lagged changes = 7, hedge ratio = 1.1140  ->  fail to reject H0 r=0: not co-integrated
+
+All pairs, full sample
+======================
+
+[same industry]
+HD/LOW: 2000-01-03 to 2025-12-31, T = 6539 trading days
+  EG HD on LOW             beta = 1.0264, tau = -3.416, p = 0.041, 5% cv = -3.337, lags = 7, half-life = 336 days  ->  reject H0: co-integrated
+  EG LOW on HD             beta = 0.9087, tau = -3.612, p = 0.024, 5% cv = -3.337, lags = 7, half-life = 312 days  ->  reject H0: co-integrated
+  Johansen HD/LOW          trace r=0 = 13.18, 5% cv = 15.49, trace r<=1 = 0.04, 5% cv = 3.84, lagged changes = 7, hedge ratio = 1.1140  ->  fail to reject H0 r=0: not co-integrated
+
+[same industry]
+KO/PEP: 2000-01-03 to 2025-12-31, T = 6539 trading days
+  EG KO on PEP             beta = 0.8728, tau = -3.615, p = 0.024, 5% cv = -3.337, lags = 9, half-life = 192 days  ->  reject H0: co-integrated
+  EG PEP on KO             beta = 1.0859, tau = -3.913, p = 0.010, 5% cv = -3.337, lags = 9, half-life = 179 days  ->  reject H0: co-integrated
+  Johansen KO/PEP          trace r=0 = 16.81, 5% cv = 15.49, trace r<=1 = 0.43, 5% cv = 3.84, lagged changes = 8, hedge ratio = 0.9692  ->  reject H0 r=0, fail to reject H0 r<=1: co-integrated
+
+[control]
+KO/AAPL: 2000-01-03 to 2025-12-31, T = 6539 trading days
+  EG KO on AAPL            beta = 0.2623, tau = -2.551, p = 0.257, 5% cv = -3.337, lags = 26, half-life = 300 days  ->  fail to reject H0: not co-integrated
+  EG AAPL on KO            beta = 3.4592, tau = -2.639, p = 0.222, 5% cv = -3.337, lags = 26, half-life = 300 days  ->  fail to reject H0: not co-integrated
+  Johansen KO/AAPL         trace r=0 = 15.80, 5% cv = 15.49, trace r<=1 = 0.14, 5% cv = 3.84, lagged changes = 6, hedge ratio = 0.2877  ->  reject H0 r=0, fail to reject H0 r<=1: co-integrated
+
+Window length on real data
+==========================
+EG HD on LOW, windows moved forward one quarter (63 days) at a time
+  1-year windows           windows = 100, rejected = 4, median beta = 0.872  ->  4% co-integrated
+  2-year windows           windows = 96, rejected = 9, median beta = 0.918  ->  9% co-integrated
+  3-year windows           windows = 92, rejected = 9, median beta = 0.967  ->  10% co-integrated
+  5-year windows           windows = 84, rejected = 11, median beta = 0.959  ->  13% co-integrated
+  10-year windows          windows = 64, rejected = 2, median beta = 1.119  ->  3% co-integrated

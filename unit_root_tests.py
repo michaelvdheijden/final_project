@@ -1,4 +1,5 @@
-"""Augmented Dickey-Fuller (ADF) unit root test, written by hand.
+"""
+Augmented Dickey-Fuller (ADF) unit root test.
 
 ADF regression (reference, eq. "ADF"):
     Delta w_t = [c] + gamma * w_{t-1} + sum_{i=1..k} delta_i * Delta w_{t-i} + e_t
@@ -23,11 +24,15 @@ class DickeyFullerRegressionResult:
     number_of_observations: int
 
     def persistence(self):
-        """phi_hat = 1 + gamma_hat."""
+        """
+        phi_hat = 1 + gamma_hat.
+        """
         return 1.0 + self.gamma
 
     def half_life_in_days(self):
-        """h_1/2 = -ln 2 / ln phi_hat; only meaningful when 0 < phi_hat < 1."""
+        """
+        h_1/2 = -ln 2 / ln phi_hat; only meaningful when 0 < phi_hat < 1.
+        """
         phi = self.persistence()
         if not 0.0 < phi < 1.0:
             return math.inf
@@ -49,14 +54,17 @@ class UnitRootTestResult:
 
 
 def schwert_maximum_lag(series_length, include_constant):
-    """Largest lag tried: ceil(12 * (T/100)^(1/4)) (Schwert, 1989), as in statsmodels."""
+    """
+    Largest lag tried: ceil(12 * (T/100)^(1/4)) (Schwert, 1989), as in statsmodels.
+    """
     number_of_trend_terms = 1 if include_constant else 0
     rule_of_thumb = math.ceil(12.0 * (series_length / 100.0) ** 0.25)
     return min(series_length // 2 - number_of_trend_terms - 1, rule_of_thumb)
 
 
 def build_adf_columns(series, number_of_lags, first_row):
-    """Dependent variable and regressor columns of the ADF regression.
+    """
+    Dependent variable and regressor columns of the ADF regression.
 
     changes[j] = series[j + 1] - series[j]. Row j of the regression explains
     changes[j] by the level series[j] (yesterday's level) and the earlier
@@ -76,7 +84,9 @@ def build_adf_columns(series, number_of_lags, first_row):
 
 
 def choose_number_of_lags_by_aic(series, include_constant, maximum_lag):
-    """Fit k = 0, 1, ..., maximum_lag on the same rows and return the k with the lowest AIC."""
+    """
+    Fit k = 0, 1, ..., maximum_lag on the same rows and return the k with the lowest AIC.
+    """
     dependent, yesterday_level, lagged_changes = build_adf_columns(series, maximum_lag, first_row=maximum_lag)
     leading_columns = [yesterday_level]
     if include_constant:
@@ -95,7 +105,8 @@ def choose_number_of_lags_by_aic(series, include_constant, maximum_lag):
 
 
 def dickey_fuller_regression(series, include_constant=True, maximum_lag=None, number_of_lags=None):
-    """Run the ADF regression and return tau.
+    """
+    Run the ADF regression and return tau.
 
     If number_of_lags is given it is used as is. Otherwise lags are chosen by
     AIC from 0..maximum_lag, and the chosen model is then refitted on all
@@ -122,7 +133,8 @@ def dickey_fuller_regression(series, include_constant=True, maximum_lag=None, nu
 
 
 def augmented_dickey_fuller_test(series, maximum_lag=None, number_of_lags=None):
-    """ADF test with a constant on one observed series (for example log KO).
+    """
+    ADF test with a constant on one observed series (for example log KO).
 
     Rejecting H0 (tau below the critical value) means the series looks stationary.
     """
@@ -137,7 +149,8 @@ def augmented_dickey_fuller_test(series, maximum_lag=None, number_of_lags=None):
 
 
 def order_of_integration_check(series, significance_level=0.05):
-    """ADF on the levels and on the first differences.
+    """
+    ADF on the levels and on the first differences.
 
     A series is classified I(1) when the levels keep their unit root but the
     differences reject it.

@@ -1,4 +1,5 @@
-"""Hard-coded critical values and p-value approximations from published tables.
+"""
+Hard-coded critical values and p-value approximations from published tables.
 
 Sources
 -------
@@ -14,10 +15,6 @@ Sources
   (unrestricted constant). These are the values statsmodels uses; the older
   Osterwald-Lenum (1992) Table 1 values are very close (15.41 and 3.76 at 5%).
 * Chi-square: standard table of the upper 5% points.
-
-In the tables below, "number_of_series" is MacKinnon's N: 1 for a plain ADF
-test on one series, 2 for an Engle-Granger test on the residuals of a
-regression of one series on one other.
 """
 
 from basic_statistics import standard_normal_cdf
@@ -40,7 +37,9 @@ MACKINNON_2010_RESPONSE_SURFACE_WITH_CONSTANT = {
 
 
 def dickey_fuller_critical_values(number_of_series, number_of_observations):
-    """Finite-sample critical values {0.01: c, 0.05: c, 0.10: c} for the ADF / Engle-Granger tau."""
+    """
+    Finite-sample critical values {0.01: c, 0.05: c, 0.10: c} for the ADF / Engle-Granger tau.
+    """
     T = number_of_observations
     critical_values = {}
     for level in SIGNIFICANCE_LEVELS:
@@ -71,7 +70,9 @@ MACKINNON_1994_P_VALUE_TABLE_WITH_CONSTANT = {
 
 
 def evaluate_polynomial(coefficients, x):
-    """coefficients[0] + coefficients[1] * x + coefficients[2] * x^2 + ..."""
+    """
+    coefficients[0] + coefficients[1] * x + coefficients[2] * x^2 + ...
+    """
     result = 0.0
     for power, coefficient in enumerate(coefficients):
         result += coefficient * x ** power
@@ -96,10 +97,4 @@ def dickey_fuller_p_value(tau, number_of_series):
 JOHANSEN_TRACE_CRITICAL_VALUES = {
     2: {0.10: 13.4294, 0.05: 15.4943, 0.01: 19.9349},
     1: {0.10: 2.7055, 0.05: 3.8415, 0.01: 6.6349},
-}
-
-# Upper 5% points of the chi-square distribution, by degrees of freedom.
-CHI_SQUARE_CRITICAL_VALUES_5_PERCENT = {
-    1: 3.841, 2: 5.991, 3: 7.815, 4: 9.488, 5: 11.070,
-    6: 12.592, 7: 14.067, 8: 15.507, 9: 16.919, 10: 18.307,
 }

@@ -1,4 +1,5 @@
-"""Engle-Granger two-step co-integration test, written by hand.
+"""
+Engle-Granger two-step co-integration test
 
 Step 1: OLS  y_t = alpha + beta * x_t + s_t  gives the hedge ratio beta_hat
         and the estimated spread s_hat_t = y_t - alpha_hat - beta_hat * x_t.
@@ -38,9 +39,11 @@ class EngleGrangerResult:
 
 
 def hedge_ratio_regression(y, x):
-    """Step 1: alpha_hat, beta_hat and the spread s_hat_t, from the closed-form simple regression.
+    """
+    alpha_hat, beta_hat and the spread s_hat_t, from regression.
 
-    beta_hat = sum (x_t - x_bar)(y_t - y_bar) / sum (x_t - x_bar)^2,  alpha_hat = y_bar - beta_hat * x_bar
+    beta_hat = sum (x_t - x_bar)(y_t - y_bar) / sum (x_t - x_bar)^2
+    alpha_hat = y_bar - beta_hat * x_bar
     """
     x_bar, y_bar = mean(x), mean(y)
     sum_of_cross_deviations = 0.0
@@ -55,7 +58,9 @@ def hedge_ratio_regression(y, x):
 
 
 def engle_granger_test(y, x, dependent_name="y", regressor_name="x", maximum_lag=None, number_of_lags=None):
-    """Regress y on x, then test the spread for a unit root."""
+    """
+    Regress y on x, then test the spread for a unit root.
+    """
     alpha_hat, beta_hat, spread = hedge_ratio_regression(y, x)
     adf_on_spread = dickey_fuller_regression(
         spread, include_constant=False, maximum_lag=maximum_lag, number_of_lags=number_of_lags
@@ -79,21 +84,26 @@ def engle_granger_test(y, x, dependent_name="y", regressor_name="x", maximum_lag
 
 
 def engle_granger_both_directions(y, x, y_name="y", x_name="x", maximum_lag=None):
-    """Run y on x and x on y. The two hedge ratios multiply to R^2, not to 1."""
+    """
+    Run y on x and x on y.
+    """
     y_on_x = engle_granger_test(y, x, y_name, x_name, maximum_lag=maximum_lag)
     x_on_y = engle_granger_test(x, y, x_name, y_name, maximum_lag=maximum_lag)
     return y_on_x, x_on_y
 
 
 def check_hedge_ratio_identity(y, x):
-    """Returns (beta_y_on_x * beta_x_on_y, R^2); the two numbers should be equal."""
+    """
+    Returns (beta_y_on_x * beta_x_on_y, R^2); the two numbers should be equal.
+    """
     _, beta_y_on_x, _ = hedge_ratio_regression(y, x)
     _, beta_x_on_y, _ = hedge_ratio_regression(x, y)
     return beta_y_on_x * beta_x_on_y, correlation(x, y) ** 2
 
 
 def hedge_ratio_with_standard_ols(y, x):
-    """Same step 1 through the general OLS routine (useful as a cross-check of the code).
+    """
+    Same step 1 through the general OLS routine (useful as a cross-check of the code).
 
     Its standard errors are NOT valid for I(1) regressors; see the reference, section on step 1.
     """

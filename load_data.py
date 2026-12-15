@@ -1,18 +1,21 @@
-"""Read a pair file from data/pairs/ with the csv module."""
+"""
+Read a pair file from data/ with the csv module.
+"""
 
 import csv
 import os
 
-DATA_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+DATA_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 
 def load_pair(first_ticker, second_ticker, start_date=None, end_date=None):
-    """Dates and log adjusted closes of one pair, for example load_pair("KO", "PEP").
+    """
+    Dates and log adjusted closes of one pair, for example load_pair("KO", "PEP").
 
     Dates are ISO strings (YYYY-MM-DD), so they can be compared as text.
     start_date and end_date are inclusive and optional.
     """
-    path = os.path.join(DATA_FOLDER, "pairs", f"{first_ticker}_{second_ticker}.csv")
+    path = os.path.join(DATA_FOLDER, f"{first_ticker}_{second_ticker}.csv")
     dates, first_log_prices, second_log_prices = [], [], []
     with open(path, newline="") as file:
         for row in csv.DictReader(file):
@@ -28,7 +31,9 @@ def load_pair(first_ticker, second_ticker, start_date=None, end_date=None):
 
 
 def list_pairs():
-    """All pairs in data/pairs.csv as (first_ticker, second_ticker, group)."""
+    """
+    All pairs in data/pairs.csv as (first_ticker, second_ticker, group).
+    """
     path = os.path.join(DATA_FOLDER, "pairs.csv")
     with open(path, newline="") as file:
         return [(row["ticker_a"], row["ticker_b"], row["group"]) for row in csv.DictReader(file)]

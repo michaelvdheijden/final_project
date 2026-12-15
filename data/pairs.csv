@@ -1,0 +1,4 @@
+ticker_a,ticker_b,group
+HD,LOW,same industry
+KO,PEP,same industry
+KO,AAPL,control
